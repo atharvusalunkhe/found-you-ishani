@@ -33,10 +33,12 @@ h1,h2,p{margin-top:0}h1{font:italic 600 clamp(2.8rem,10vw,5.3rem)/.98 "Playfair 
 .primary,.secondary{border:0;border-radius:999px;padding:16px 25px;font:600 .95rem "DM Sans";cursor:pointer;transition:.2s}.primary{background:var(--red2);color:white;box-shadow:0 5px 0 #a9232c}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #a9232c}.secondary{background:#fffaf0;border:1px solid #dfcbb0;color:var(--ink)}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
 .note{font: .76rem "DM Mono";color:var(--muted);letter-spacing:.06em;margin-top:20px}
-.paper{background:repeating-linear-gradient(to bottom,#fffaf0 0,#fffaf0 33px,#eadcc6 33px,#eadcc6 35px);padding:30px 25px;box-shadow:var(--shadow);border-left:5px solid #efb0a9;transform:rotate(-.5deg);max-width:620px;margin:24px auto}
-.paper p{font:italic 1.13rem/1.9 "Playfair Display";color:#45332b}.signature{font:italic 1.7rem "Playfair Display";color:var(--red);text-align:right;margin:22px 0 0}
-.emoji-img{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;object-fit:contain}
-.signature .emoji-img{width:1em;height:1em;vertical-align:-0.14em}
+.paper{background:repeating-linear-gradient(to bottom,#fffaf0 0,#fffaf0 33px,#eadcc6 33px,#eadcc6 35px);padding:35px 25px;box-shadow:var(--shadow);border-left:5px solid #efb0a9;transform:rotate(-.5deg);max-width:620px;margin:24px auto}
+.paper .mono{line-height:35px;margin:0}
+.paper p{font:italic 1.13rem/35px "Playfair Display";color:#45332b;margin:0 0 35px}
+.signature{font:italic 1.55rem/35px "Playfair Display";color:var(--red);text-align:right;margin:0}
+.emoji-img{display:inline-block;width:20px;height:20px;vertical-align:-3px;object-fit:contain}
+.signature .emoji-img{width:22px;height:22px;vertical-align:-4px}
 .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
 .polaroid{background:white;padding:10px 10px 18px;box-shadow:0 9px 18px #5c321b1c;transform:rotate(-2deg)}.polaroid:nth-child(even){transform:rotate(2deg);margin-top:20px}.photo-slot{height:180px;background:linear-gradient(135deg,#eee9e1,#d8d4d0);display:grid;place-items:center;color:#8a8179;text-align:center;font: .7rem "DM Mono";overflow:hidden}.photo-slot img{width:100%;height:100%;object-fit:cover}.polaroid figcaption{text-align:center;font:italic 1rem "Playfair Display";padding-top:10px}
 .memory-list{display:grid;gap:12px;margin:26px 0}.memory{background:#fffaf0;border:1px solid #e5d4b9;padding:16px 18px;box-shadow:0 5px 14px #5c321b0d}.memory b{font:italic 1.15rem "Playfair Display";color:var(--red)}.memory p{margin:7px 0 0;color:#6c594d;line-height:1.65}
@@ -46,7 +48,7 @@ iframe{width:100%;border:0;border-radius:14px;margin-top:12px}.video-box{backgro
 .footer{text-align:center;color:#9b8273;font: .68rem "DM Mono";letter-spacing:.1em;padding:30px 0}
 .modal{position:fixed;inset:0;background:#261712b8;z-index:30;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-inner{background:var(--paper2);padding:30px 24px;max-width:440px;width:100%;text-align:center;border:2px solid #d9b99a;box-shadow:0 20px 60px #0004}.modal-inner h2{font-style:italic;color:var(--red)}.modal-inner p{line-height:1.7;color:#665246}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}.confetti i{position:absolute;width:9px;height:14px;top:-20px;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}
-@media(max-width:520px){main{padding:12px 17px 70px}.chapter{padding:48px 0;min-height:auto}.chapter:first-child{min-height:calc(100svh - 70px)}.envelope{min-height:280px;padding:16px}.photo-grid{gap:12px}.photo-slot{height:135px}.paper{padding:24px 18px}.paper p{font-size:1.03rem}.topbar{padding:10px 14px}}
+@media(max-width:520px){main{padding:12px 17px 70px}.chapter{padding:48px 0;min-height:auto}.chapter:first-child{min-height:calc(100svh - 70px)}.envelope{min-height:280px;padding:16px}.photo-grid{gap:12px}.photo-slot{height:135px}.paper{padding:35px 18px}.paper p{font-size:1.03rem;line-height:35px}.topbar{padding:10px 14px}}
 
 .intro-deck{position:relative;max-width:900px;margin:0 auto}
 .intro-slide{display:none;min-height:calc(100svh - 60px);padding:30px 22px 26px;position:relative;flex-direction:column;justify-content:space-between;border-bottom:1px dashed #cbb99d}
@@ -555,7 +557,7 @@ iframe{width:100%;border:0;border-radius:14px;margin-top:12px}.video-box{backgro
 
 <section class="chapter" id="letter">
   <span class="kicker mono">A LETTER FOR YOU</span><h2>Words I wanted<br><em>you to read.</em></h2>
-  <div class="paper"><div class="mono" style="font-size:1.12rem;font-weight:700;letter-spacing:.14em;margin-bottom:14px">TO ISHANI,</div>
+  <div class="paper"><div class="mono" style="font-size:1.12rem;font-weight:700;letter-spacing:.14em">TO ISHANI,</div>
     <p>Heyyyy youuu,</p>
     <p>I've had so many things I wanted to tell you, and somehow putting them into words is harder than I thought. But well, here I am, trying my best to tell you everything. So bear with meee, okay? <img class="emoji-img" src="assets/emoji/loudly-crying-face_1f62d.png" alt="😭"><img class="emoji-img" src="assets/emoji/red-heart_2764-fe0f.png" alt="❤️"></p>
     <p>You know, when we first started talking, I never really imagined we'd reach a point where you'd become such an important part of my everyday life. Somewhere between our random conversations, teasing, endless talks and all those little moments, you became someone I genuinely look forward to.</p>
@@ -1013,14 +1015,14 @@ songProgress.addEventListener('input',()=>{
 .surprise-sparkle{position:absolute;color:#d69a4d;pointer-events:none}
 .sparkle-a{left:25px;top:105px;font-size:1.5rem}.sparkle-b{right:25px;top:155px;font-size:1.7rem;color:#cf6871}
 .modal-inner.yes-surprise.is-landscape{max-width:min(92vw,760px);padding:32px 38px 28px}
-.modal-inner.yes-surprise.is-landscape .paper{max-width:680px;margin:16px auto 22px!important;padding:24px 32px!important}
+.modal-inner.yes-surprise.is-landscape .paper{max-width:680px;margin:16px auto 22px!important;padding:35px 32px!important}
 .modal-inner.yes-surprise.is-landscape .sparkle-a{left:28px;top:28px}
 .modal-inner.yes-surprise.is-landscape .sparkle-b{right:28px;top:28px}
 @media(max-width:520px){
  .modal{padding:13px}
  .modal-inner.yes-surprise{padding:30px 19px 25px}
  .modal-inner.yes-surprise.is-landscape{padding:26px 16px 22px}
- .modal-inner.yes-surprise.is-landscape .paper{padding:20px 16px!important}
+ .modal-inner.yes-surprise.is-landscape .paper{padding:35px 16px!important}
  .yes-surprise-photo{max-height:220px}
  .surprise-heading{font-size:3.1rem}
 }
