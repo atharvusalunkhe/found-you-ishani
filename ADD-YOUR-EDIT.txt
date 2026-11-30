@@ -1,0 +1,7 @@
+To add the Cupid's Chokehold edit:
+1. Export/save your edit as ishani-edit.mp4.
+2. Put ishani-edit.mp4 in the same folder as index.html.
+3. Keep the assets folder beside index.html too.
+4. Open index.html locally to preview; no Netlify upload is needed.
+
+The new edit section is directly below your own confession video and above the proposal question.
