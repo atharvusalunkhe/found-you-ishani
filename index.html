@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4df">
+<title>For Ishani, With Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="vault-lock-style">
+:root{--paper:#fff5df;--paper2:#fffaf0;--ink:#2a1d19;--red:#c92f36;--red2:#ef3b3e;--pink:#f4a5b5;--burgundy:#681e31;--muted:#8c7568;--line:#d8c8ad;--shadow:0 18px 40px #6d38201a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;z-index:0;background-image:radial-gradient(#9e7652 .55px,transparent .55px);background-size:7px 7px}
+.vault-wrap{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px 18px}
+.vault-card{
+  position:relative;width:min(100%,450px);padding:38px 28px 32px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#fff 0%,transparent 60%),linear-gradient(145deg,#fffaf0,#fff0df);
+  border:1.5px solid #d6aa91;border-radius:22px;
+  box-shadow:0 22px 55px #6b352524,inset 0 0 0 7px #fffaf0,inset 0 0 0 8px #ead0b7;
+}
+.vault-seal{
+  width:52px;height:52px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;color:#fff8ee;font-size:1.25rem;
+  background:radial-gradient(circle at 35% 30%,#ed4248,#8e1d31);
+  box-shadow:0 5px 14px #681e3140,inset 0 0 0 3px #ffffff33;
+}
+.vault-kicker{
+  display:inline-block;padding:7px 14px;border-radius:999px;
+  background:#f8e4d7;color:var(--burgundy);
+  font:500 .66rem "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px
+}
+.vault-card h1{
+  margin:0 0 8px;font:italic 600 clamp(2.1rem,7vw,2.9rem)/1.02 "Playfair Display",serif;
+  letter-spacing:-.04em;color:var(--ink)
+}
+.vault-card h1 em{color:var(--red);font-weight:600}
+.vault-sub{margin:0 auto 24px;max-width:320px;font:italic 1.02rem/1.45 "Playfair Display",serif;color:#6e594d}
+.pin-field-wrap{
+  position:relative;display:flex;align-items:center;margin:0 auto 14px;max-width:290px
+}
+.pin-input{
+  width:100%;padding:15px 46px 15px 18px;border:1.5px solid #d8bfa6;border-radius:999px;
+  background:#fffdf8;color:var(--ink);text-align:center;outline:none;
+  font:600 1.25rem "DM Mono",monospace;letter-spacing:.42em;
+  transition:border-color .2s,box-shadow .2s
+}
+.pin-input:focus{border-color:var(--red);box-shadow:0 0 0 4px #c92f361c}
+.pin-input::placeholder{letter-spacing:.18em;font-size:.82rem;color:#b29a8a;font-weight:400}
+.pin-eye{
+  position:absolute;right:12px;border:0;background:transparent;color:#8c7568;
+  cursor:pointer;font-size:1rem;padding:6px;line-height:1
+}
+.vault-btn{
+  width:100%;max-width:290px;border:0;border-radius:999px;padding:15px 24px;
+  background:linear-gradient(135deg,#ed4248,#bd2038);color:#fff;
+  font:600 .98rem "DM Sans",sans-serif;cursor:pointer;
+  box-shadow:0 5px 0 #8e1d31,0 12px 24px #c92f3636;transition:transform .15s,opacity .15s
+}
+.vault-btn:active{transform:translateY(2px);box-shadow:0 3px 0 #8e1d31}
+.vault-btn:disabled{opacity:.65;cursor:wait}
+.vault-msg{min-height:22px;margin:14px 0 0;font:500 .72rem "DM Mono",monospace;letter-spacing:.08em;color:var(--red)}
+.vault-foot{margin:18px 0 0;font:500 .62rem "DM Mono",monospace;letter-spacing:.14em;color:#9b8273;text-transform:uppercase}
+@keyframes vaultShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.vault-shake{animation:vaultShake .36s ease}
+</style>
+</head>
+<body>
+<div class="vault-wrap" id="vaultScreen">
+  <form class="vault-card" id="vaultForm" autocomplete="off">
+    <div class="vault-seal" aria-hidden="true">♡</div>
+    <div class="vault-kicker">PRIVATE KEEPSAKE · FOR ISHANI</div>
+    <h1>A little <em>secret</em><br>for you.</h1>
+    <p class="vault-sub">Enter the 6-digit code to open your letter.</p>
+    <div class="pin-field-wrap">
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="6-digit secret code" required autofocus>
+      <button type="button" id="pinEye" class="pin-eye" aria-label="Show code" title="Show / hide code">👁</button>
+    </div>
+    <button type="submit" id="unlockBtn" class="vault-btn">Unlock ♡</button>
+    <p class="vault-msg" id="vaultMsg" role="status"></p>
+    <div class="vault-foot">ENCRYPTED WITH AES-256-GCM ♡</div>
+  </form>
+</div>
+<script>
+(() => {
+  const SALT_B64 = "mqXF2yA1RM9GXi8g6/s2Gg==";
+  const ITERATIONS = 600000;
+  const MANIFEST = [{"orig":"assets/sketch.png","enc":"vault/sketch.png.enc","mime":"image/png","priority":1},{"orig":"assets/bouquet_delivery_boy.png","enc":"vault/bouquet_delivery_boy.png.enc","mime":"image/png","priority":1},{"orig":"assets/bouquet_delivery_cat.png","enc":"vault/bouquet_delivery_cat.png.enc","mime":"image/png","priority":1},{"orig":"assets/together_cats.png","enc":"vault/together_cats.png.enc","mime":"image/png","priority":1},{"orig":"assets/emoji/face-with-hand-over-mouth_1f92d.png","enc":"vault/emoji_1f92d.png.enc","mime":"image/png","priority":1},{"orig":"assets/emoji/loudly-crying-face_1f62d.png","enc":"vault/emoji_1f62d.png.enc","mime":"image/png","priority":1},{"orig":"assets/emoji/pinched-fingers_1f90c.png","enc":"vault/emoji_1f90c.png.enc","mime":"image/png","priority":1},{"orig":"assets/emoji/red-heart_2764-fe0f.png","enc":"vault/emoji_2764.png.enc","mime":"image/png","priority":1},{"orig":"assets/our-song.mp3","enc":"vault/our-song.mp3.enc","mime":"audio/mpeg","priority":2},{"orig":"ishani-edit.mp4","enc":"vault/ishani-edit.mp4.enc","mime":"video/mp4","priority":3},{"orig":"confession.mp4","enc":"vault/confession.mp4.enc","mime":"video/mp4","priority":4}];
+
+  const form = document.getElementById('vaultForm');
+  const pinInput = document.getElementById('pinInput');
+  const pinEye = document.getElementById('pinEye');
+  const unlockBtn = document.getElementById('unlockBtn');
+  const vaultMsg = document.getElementById('vaultMsg');
+
+  let failedTries = 0;
+  let lockedUntil = 0;
+
+  pinEye.addEventListener('click', () => {
+    const show = pinInput.type === 'password';
+    pinInput.type = show ? 'text' : 'password';
+    pinEye.setAttribute('aria-label', show ? 'Hide code' : 'Show code');
+  });
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function deriveAesKey(pin) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64ToBytes(SALT_B64), iterations: ITERATIONS, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+  }
+
+  async function fetchAndDecrypt(url, key) {
+    const res = await fetch(url, { cache: 'force-cache' });
+    if (!res.ok) throw new Error('Fetch failed: ' + url);
+    const buf = new Uint8Array(await res.arrayBuffer());
+    const iv = buf.slice(0, 12);
+    const data = buf.slice(12);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+  }
+
+  function triggerShake(msg) {
+    vaultMsg.textContent = msg;
+    form.classList.remove('vault-shake');
+    void form.offsetWidth;
+    form.classList.add('vault-shake');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const now = Date.now();
+    if (now < lockedUntil) {
+      const secs = Math.ceil((lockedUntil - now) / 1000);
+      triggerShake('Too many tries — wait ' + secs + 's ♡');
+      return;
+    }
+
+    const pin = pinInput.value.trim();
+    if (!pin) {
+      triggerShake('Enter the 6-digit code ♡');
+      return;
+    }
+
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = 'Unlocking… ♡';
+    vaultMsg.textContent = '';
+
+    try {
+      const key = await deriveAesKey(pin);
+      const plainBuf = await fetchAndDecrypt('vault/payload.enc', key);
+      const payload = JSON.parse(new TextDecoder().decode(plainBuf));
+
+      // Provide in-memory asset decryptor for the unlocked page
+      window.__unlockMediaAssets = async () => {
+        const sorted = [...MANIFEST].sort((a, b) => a.priority - b.priority);
+        // Decrypt all small images in parallel first
+        const small = sorted.filter(m => m.priority === 1);
+        const media = sorted.filter(m => m.priority > 1);
+
+        await Promise.all(small.map(async (item) => {
+          try {
+            const ab = await fetchAndDecrypt(item.enc, key);
+            const url = URL.createObjectURL(new Blob([ab], { type: item.mime }));
+            document.querySelectorAll('[data-vault-src="' + item.orig + '"]').forEach(el => {
+              el.src = url;
+            });
+          } catch (_) {}
+        }));
+
+        // Decrypt audio and videos sequentially in viewing order
+        for (const item of media) {
+          try {
+            const ab = await fetchAndDecrypt(item.enc, key);
+            const url = URL.createObjectURL(new Blob([ab], { type: item.mime }));
+            if (item.orig === 'assets/our-song.mp3') {
+              const audio = document.getElementById('ourSongAudio');
+              if (audio) {
+                audio.src = url;
+                audio.load();
+              }
+            } else {
+              document.querySelectorAll('video[data-vault-src="' + item.orig + '"]').forEach(v => {
+                v.src = url;
+                v.load();
+              });
+            }
+          } catch (_) {}
+        }
+      };
+
+      // Swap lock screen with decrypted keepsake
+      const lockStyle = document.getElementById('vault-lock-style');
+      if (lockStyle) lockStyle.remove();
+      const styleEl = document.createElement('style');
+      styleEl.textContent = payload.styles;
+      document.head.appendChild(styleEl);
+
+      document.body.innerHTML = payload.bodyHtml;
+      new Function(payload.script)();
+    } catch (err) {
+      failedTries++;
+      if (failedTries >= 5) {
+        lockedUntil = Date.now() + 15000;
+        failedTries = 0;
+        triggerShake('Not quite right — wait 15s ♡');
+      } else {
+        triggerShake('Not quite right ♡');
+      }
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = 'Unlock ♡';
+      pinInput.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
